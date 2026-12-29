@@ -1,0 +1,22 @@
+{
+  "files": {
+    "main.css": "/static/css/main.f25f0f30.css",
+    "main.js": "/static/js/main.ab25ad7b.js",
+    "static/media/roshni.jpg": "/static/media/roshni.e9273ed0aedef327ffba.jpg",
+    "static/media/roshni9.jpg": "/static/media/roshni9.07abf8ffcaae9ff176ff.jpg",
+    "static/media/roshni2.jpg": "/static/media/roshni2.b542d213ced207fcc121.jpg",
+    "static/media/roshni7.jpg": "/static/media/roshni7.ee96220ef35fd5e64b94.jpg",
+    "static/media/roshni6.jpg": "/static/media/roshni6.d513f7d3702841bcf836.jpg",
+    "static/media/roshni13.jpg": "/static/media/roshni13.92e765de2db6def12bbe.jpg",
+    "static/media/roshni10.jpg": "/static/media/roshni10.7e9399595ce9d09e845b.jpg",
+    "static/media/rosh15.jpeg": "/static/media/rosh15.3e4cc2511dec7f2bd30f.jpeg",
+    "static/media/zelia_roshni_logo.jpg": "/static/media/zelia_roshni_logo.6306e9962a13ffa48f2e.jpg",
+    "index.html": "/index.html",
+    "main.f25f0f30.css.map": "/static/css/main.f25f0f30.css.map",
+    "main.ab25ad7b.js.map": "/static/js/main.ab25ad7b.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f25f0f30.css",
+    "static/js/main.ab25ad7b.js"
+  ]
+}

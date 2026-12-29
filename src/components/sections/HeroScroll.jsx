@@ -1,168 +1,135 @@
 import { useEffect, useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useMotionValueEvent,
-} from "framer-motion";
-import heroVideo from "../../assets/IMG_5915.mp4";
 import "./HeroScroll.css";
 
-const overlays = [
-  {
-    from: 0,
-    to: 0.27,
-    label: "Fashion · Lifestyle · Beauty",
-    heading: "Where Tradition\nMeets Style",
-  },
-  {
-    from: 0.27,
-    to: 0.54,
-    label: "145+ Followers · 50K+ Avg. Reel Views",
-    heading: "A Creator\nYou Can Trust",
-  },
-  {
-    from: 0.54,
-    to: 0.81,
-    label: "Kerala Kaumudi Best Fashion Creator",
-    heading: "Award-Winning\nContent",
-  },
-  {
-    from: 0.81,
-    to: 1.0,
-    label: "Partnerships · Collaborations · Campaigns",
-    heading: "Let's Work\nTogether",
-  },
-];
+const FRAME_COUNT = 240;
+const frameSrc = (i) =>
+  `${process.env.PUBLIC_URL}/frames/frame-${String(i + 1).padStart(3, "0")}.webp`;
 
-function drawCover(ctx, video, cw, ch) {
-  const vw = video.videoWidth;
-  const vh = video.videoHeight;
-  if (!vw || !vh) return;
-  const ratio = Math.max(cw / vw, ch / vh);
-  const dw = vw * ratio;
-  const dh = vh * ratio;
-  ctx.drawImage(video, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-}
+/* Height of the fixed navbar (CSS var), so the frame sits fully below it. */
+const navHeight = () =>
+  parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0;
 
-function TextOverlay({ label, heading, scrollProgress, from, to }) {
-  const fadeIn  = from + 0.06;
-  const fadeOut = to   - 0.06;
+/* How quickly the shown frame chases the scroll position (0–1 per tick, at 60fps). */
+const EASE = 0.12;
 
-  const opacity = useTransform(scrollProgress, [from, fadeIn, fadeOut, to], [0, 1, 1, 0]);
-  const y       = useTransform(scrollProgress, [from, fadeIn], [28, 0]);
-
-  return (
-    <motion.div className="hs-text-block" style={{ opacity, y }}>
-      <span className="hs-label">{label}</span>
-      <h2 className="hs-heading">{heading}</h2>
-    </motion.div>
-  );
+/* Load a sparse pass first (every 8th frame) so scrubbing works immediately,
+   then fill in the rest. */
+function loadOrder() {
+  const coarse = [];
+  const rest = [];
+  for (let i = 0; i < FRAME_COUNT; i++) (i % 8 === 0 ? coarse : rest).push(i);
+  return [...coarse, ...rest];
 }
 
 export default function HeroScroll() {
   const sectionRef = useRef(null);
-  const canvasRef  = useRef(null);
-  const videoRef   = useRef(null);
+  const canvasRef = useRef(null);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef });
-
-  /* Seek video as user scrolls */
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    const video = videoRef.current;
-    if (video && video.duration && isFinite(video.duration)) {
-      video.currentTime = Math.max(
-        0,
-        Math.min(video.duration, progress * video.duration)
-      );
-    }
-  });
-
-  /* Canvas setup + resize handling */
   useEffect(() => {
-    const video  = videoRef.current;
+    const section = sectionRef.current;
     const canvas = canvasRef.current;
-    if (!video || !canvas) return;
+    if (!section || !canvas) return;
 
     const ctx = canvas.getContext("2d");
+    const frames = new Array(FRAME_COUNT).fill(null);
+    let cancelled = false;
+
+    let target = 0;   // frame index implied by scroll position
+    let current = 0;  // eased frame index actually shown
+    let drawn = -1;
+    let raf = 0;
+
+    /* Draw the requested frame, or the closest loaded one before it. */
+    const draw = (index) => {
+      let i = index;
+      while (i >= 0 && !frames[i]) i--;
+      if (i < 0) {
+        i = index;
+        while (i < FRAME_COUNT && !frames[i]) i++;
+      }
+      const img = frames[i];
+      if (!img) return false;
+
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+
+      /* Show the whole frame: scale it to fit inside the canvas (below the
+         navbar), centred. Any leftover space is the stage background. */
+      const navH = navHeight() * (cw / canvas.clientWidth);
+      const fit = Math.min(cw / iw, (ch - navH) / ih);
+      const dw = iw * fit;
+      const dh = ih * fit;
+      ctx.drawImage(img, (cw - dw) / 2, navH + (ch - navH - dh) / 2, dw, dh);
+      drawn = index;
+      return true;
+    };
 
     const resize = () => {
-      canvas.width  = window.innerWidth;
-      canvas.height = window.innerHeight;
-      if (video.readyState >= 2) drawCover(ctx, video, canvas.width, canvas.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      draw(Math.round(current));
     };
 
-    const onLoaded = () => {
-      resize();
-      video.currentTime = 0;
+    const readScroll = () => {
+      const rect = section.getBoundingClientRect();
+      const travel = rect.height - window.innerHeight;
+      const p = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 0;
+      target = p * (FRAME_COUNT - 1);
     };
 
-    const onSeeked = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawCover(ctx, video, canvas.width, canvas.height);
+    const tick = () => {
+      const delta = target - current;
+      current = Math.abs(delta) < 0.01 ? target : current + delta * EASE;
+      const index = Math.round(current);
+      if (index !== drawn) draw(index);
+      raf = requestAnimationFrame(tick);
     };
+
+    /* Preload with a small concurrency pool. */
+    const order = loadOrder();
+    let next = 0;
+    const worker = async () => {
+      while (!cancelled && next < order.length) {
+        const i = order[next++];
+        const img = new Image();
+        img.decoding = "async";
+        img.src = frameSrc(i);
+        try {
+          await img.decode();
+        } catch {
+          continue;
+        }
+        if (cancelled) return;
+        frames[i] = img;
+        // Repaint if this frame is the one on screen (or nearer to it than what's shown).
+        if (drawn < 0 || i === Math.round(current)) draw(Math.round(current));
+      }
+    };
+    for (let w = 0; w < 6; w++) worker();
 
     resize();
-    video.addEventListener("loadeddata", onLoaded);
-    video.addEventListener("seeked",     onSeeked);
-    window.addEventListener("resize",    resize);
+    readScroll();
+    current = target;
+    raf = requestAnimationFrame(tick);
+
+    window.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("resize", resize);
 
     return () => {
-      video.removeEventListener("loadeddata", onLoaded);
-      video.removeEventListener("seeked",     onSeeked);
-      window.removeEventListener("resize",    resize);
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", readScroll);
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
-  const progressWidth = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-  const hintOpacity   = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
-
   return (
-    <section ref={sectionRef} className="hs-section">
+    <section ref={sectionRef} className="hs-section" aria-label="Roshni scroll animation">
       <div className="hs-sticky">
-
-        {/* Hidden video — source for frame extraction */}
-        <video
-          ref={videoRef}
-          src={heroVideo}
-          preload="auto"
-          muted
-          playsInline
-          style={{ display: "none" }}
-        />
-
-        {/* Canvas renders current frame */}
         <canvas ref={canvasRef} className="hs-canvas" />
-
-        {/* Atmosphere gradients */}
-        <div className="hs-grad hs-grad--top" />
-        <div className="hs-grad hs-grad--bottom" />
-
-        {/* Scroll-driven text overlays */}
-        <div className="hs-overlays">
-          {overlays.map((o) => (
-            <TextOverlay
-              key={o.heading}
-              {...o}
-              scrollProgress={scrollYProgress}
-            />
-          ))}
-        </div>
-
-        {/* Progress indicator */}
-        <div className="hs-progress-track">
-          <motion.div
-            className="hs-progress-fill"
-            style={{ width: progressWidth }}
-          />
-        </div>
-
-        {/* Scroll hint — fades away after 8% scroll */}
-        <motion.div className="hs-hint" style={{ opacity: hintOpacity }}>
-          <span className="hs-hint-text">Scroll</span>
-          <div className="hs-hint-line" />
-        </motion.div>
-
       </div>
     </section>
   );

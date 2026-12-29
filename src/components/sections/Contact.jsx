@@ -10,16 +10,6 @@ const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
 const ease = [0.22, 1, 0.36, 1];
 const vp = { once: true, amount: 0.2 };
 
-const formContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-};
-
-const formItem = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-};
-
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
@@ -51,61 +41,50 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact" id="contact">
-      <div className="container contact-inner">
-
+    <section className="band band--white contact" id="contact">
+      <div className="container">
         <motion.div
-          className="contact-text"
-          initial={{ opacity: 0, x: -36 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          className="contact-panel"
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={vp}
-          transition={{ duration: 0.75, ease }}
+          transition={{ duration: 0.8, ease }}
         >
-          <span className="section-label">Get in Touch</span>
-          <h2 className="section-title">Let's Create Together</h2>
-          <p>Interested in a collaboration or brand partnership? I'd love to hear from you.</p>
-          <p style={{ marginTop: "1rem" }}>
-            📧 <a href="mailto:roshnifuture@gmail.com">roshnifuture@gmail.com</a>
-          </p>
-          <a href="/media-kit.pdf" className="media-kit-btn" download>Download Media Kit</a>
-        </motion.div>
+          <div className="contact-text">
+            <p className="contact-kicker">Get in touch</p>
+            <h2 className="contact-title">Let's Create Together</h2>
+            <p className="contact-lead">
+              Interested in a collaboration or brand partnership? I'd love to hear from you.
+            </p>
+            <a className="contact-mail" href="mailto:roshnifuture@gmail.com">roshnifuture@gmail.com</a>
+            <div>
+              <a href="/media-kit.pdf" className="btn btn--outline-light" download>Download Media Kit</a>
+            </div>
+          </div>
 
-        <motion.div
-          className="contact-form-wrap"
-          initial={{ opacity: 0, x: 36 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={vp}
-          transition={{ duration: 0.75, ease, delay: 0.1 }}
-        >
-          {sent ? (
-            <motion.div
-              className="contact-success"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease }}
-            >
-              <p>✦ Thanks! I'll get back to you soon.</p>
-            </motion.div>
-          ) : (
-            <motion.form
-              className="contact-form"
-              onSubmit={handleSubmit}
-              variants={formContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={vp}
-            >
-              <motion.input variants={formItem} name="name" placeholder="Your name" value={form.name} onChange={handleChange} required />
-              <motion.input variants={formItem} name="email" type="email" placeholder="Email address" value={form.email} onChange={handleChange} required />
-              <motion.textarea variants={formItem} name="message" placeholder="Tell me about your project..." rows={5} value={form.message} onChange={handleChange} required />
-              {error && <p style={{ color: "red", fontSize: "0.85rem" }}>{error}</p>}
-              <motion.button variants={formItem} type="submit" className="btn-primary" disabled={sending}>
-                {sending ? "Sending..." : "Send Message"}
-              </motion.button>
-            </motion.form>
-          )}
+          <div className="contact-form-wrap">
+            {sent ? (
+              <motion.div
+                className="contact-success"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, ease }}
+              >
+                <p>✦ Thanks! I'll get back to you soon.</p>
+              </motion.div>
+            ) : (
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <input name="name" placeholder="Your name" value={form.name} onChange={handleChange} required />
+                <input name="email" type="email" placeholder="Email address" value={form.email} onChange={handleChange} required />
+                <textarea name="message" placeholder="Tell me about your project..." rows={5} value={form.message} onChange={handleChange} required />
+                {error && <p className="contact-error" role="alert">{error}</p>}
+                <button type="submit" className="btn btn--light" disabled={sending}>
+                  {sending ? "Sending..." : "Send Message"}
+                </button>
+              </form>
+            )}
+          </div>
         </motion.div>
-
       </div>
     </section>
   );

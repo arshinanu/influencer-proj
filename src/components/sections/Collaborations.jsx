@@ -1,83 +1,70 @@
 import { motion } from "framer-motion";
 import "./Collaborations.css";
 
-const brands = ["Anayra Couture", "Fab India", "W for Women", "Jos Alukkas", "Jayalakshmi", "Horlicks", "Milky Bar"];
-
-const testimonials = [
-  { brand: "Anayra Couture", quote: "Roshni's authentic voice and elegant styling drove incredible engagement for our saree campaign. A true professional.", person: "Brand Manager" },
-  { brand: "SheSight Magazine", quote: "A talented fashion content creator who effortlessly blends tradition with modern style. Truly inspiring.", person: "Editorial Team" },
+/* x / y are the circle's centre as a % of the stage; s is its diameter in px. */
+const brands = [
+  { name: "Anayra Couture", x: 22, y: 12, s: 96, tone: "white" },
+  { name: "Fab India",      x: 60, y: 4,  s: 86, tone: "blush" },
+  { name: "W for Women",    x: 85, y: 24, s: 100, tone: "black" },
+  { name: "Jos Alukkas",    x: 91, y: 64, s: 84, tone: "rose" },
+  { name: "Jayalakshmi",    x: 68, y: 88, s: 94, tone: "outline" },
+  { name: "Horlicks",       x: 34, y: 92, s: 84, tone: "black" },
+  { name: "Milky Bar",      x: 7,  y: 52, s: 90, tone: "blush" },
 ];
 
 const ease = [0.22, 1, 0.36, 1];
-const vp = { once: true, amount: 0.2 };
-
-const brandContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } },
-};
-
-const brandChip = {
-  hidden: { opacity: 0, scale: 0.85, y: 12 },
-  visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.4, ease } },
-};
-
-const cardContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } },
-};
-
-const testimonialCard = {
-  hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease } },
-};
 
 export default function Collaborations() {
   return (
-    <section className="collabs" id="collabs">
+    <section className="band band--maroon brands" id="collabs">
       <div className="container">
 
-        <motion.div
-          className="collabs-header"
-          initial={{ opacity: 0, y: 28 }}
+        <motion.p
+          className="brands-intro"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={vp}
-          transition={{ duration: 0.65, ease }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease }}
         >
-          <span className="section-label">Partnerships</span>
-          <h2 className="section-title">Brands I've Worked With</h2>
-        </motion.div>
+          I've partnered with brands at every stage — from heritage boutiques to household names —
+          creating content that captures attention, builds trust and brings their products to life.
+        </motion.p>
 
-        <motion.div
-          className="brand-grid"
-          variants={brandContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={vp}
-        >
-          {brands.map((b) => (
-            <motion.div key={b} className="brand-chip" variants={brandChip}>{b}</motion.div>
-          ))}
-        </motion.div>
+        <div className="brands-stage">
+          <div className="brands-title">
+            <span className="brands-title-light">Partner to</span>
+            <span className="brands-title-bold">Global Brands</span>
+          </div>
 
-        <motion.div
-          className="testimonials"
-          variants={cardContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={vp}
-        >
-          {testimonials.map((t) => (
-            <motion.div key={t.brand} className="testimonial-card" variants={testimonialCard}>
-              <div className="testimonial-quote-mark">"</div>
-              <p className="testimonial-quote">{t.quote}</p>
-              <div className="testimonial-footer">
-                <div className="testimonial-line" />
-                <p className="testimonial-meta">{t.person} · <span>{t.brand}</span></p>
-              </div>
+          <svg className="brands-arrow" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <path
+              d="M104 14C60 6 18 34 26 88"
+              stroke="currentColor" strokeWidth="5" strokeLinecap="round"
+            />
+            <path
+              d="M6 74L26 100L48 72"
+              stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"
+            />
+          </svg>
+
+          {brands.map((b, i) => (
+            <motion.div
+              key={b.name}
+              className={`brand-circle brand-circle--${b.tone}`}
+              style={{ "--x": `${b.x}%`, "--y": `${b.y}%`, "--s": `${b.s}px`, "--d": `${i * 0.7}s` }}
+              initial={{ opacity: 0, scale: 0.6 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, ease, delay: 0.1 + i * 0.07 }}
+            >
+              <span>{b.name}</span>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
+        <p className="brands-foot">
+          Fashion · Beauty · Food · Jewellery · Lifestyle
+        </p>
       </div>
     </section>
   );

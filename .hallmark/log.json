@@ -1,0 +1,39 @@
+[
+ {
+  "shape": "Catalogue",
+  "theme": "atelier",
+  "axes": "light/roman-serif/warm",
+  "hero": "Ledge",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "photographs (user)",
+  "photos": [
+   "roshni.jpg",
+   "roshni2.jpg",
+   "roshni6.jpg",
+   "roshni7.jpg",
+   "roshni9.jpg",
+   "roshni10.jpg",
+   "roshni13.jpg",
+   "rosh15.jpeg"
+  ],
+  "entry": "src/landing/Landing.jsx",
+  "fingerprint": "fc01f9",
+  "sections": [
+   "Hero",
+   "Strips",
+   "Statement",
+   "Index",
+   "Band",
+   "Figures",
+   "Close"
+  ],
+  "signature": "sarees as dyed sample strips on a rail",
+  "waived": [
+   "23"
+  ],
+  "prompt": "creator landing page suited to the site aesthetics",
+  "date": "2026-11-22",
+  "mode": "build"
+ }
+]

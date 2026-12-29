@@ -1,0 +1,71 @@
+.testimonials-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  text-align: center;
+  margin-bottom: clamp(1.8rem, 4vw, 3rem);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.8rem;
+  background: var(--white);
+  color: var(--ink);
+  border: 3px solid var(--black);
+  border-radius: 22px;
+}
+
+/* monogram stands in for a client photo */
+.testimonial-avatar {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--sand);
+  border: 3px solid var(--black);
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.testimonial-card blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.testimonial-card figcaption {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.testimonial-card figcaption strong { font-size: 0.86rem; color: var(--maroon); }
+.testimonial-card figcaption span {
+  font-family: var(--font-wide);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .testimonials-grid { grid-template-columns: 1fr; }
+}
