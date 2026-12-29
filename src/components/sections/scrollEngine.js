@@ -17,7 +17,8 @@ export function initSilkScroll(root) {
   const intro = root.querySelector('[data-silk-intro]');
   const cards = [...root.querySelectorAll('[data-silk-card]')];
   const looks = [...root.querySelectorAll('[data-silk-look]')];
-  const motifs = [...root.querySelectorAll('[data-silk-motif]')].map((el) => ({
+  // Phones show a third of the motifs (CSS hides the rest), so skip those here too.
+  const motifs = [...root.querySelectorAll('[data-silk-motif]')].filter((el) => getComputedStyle(el).display !== 'none').map((el) => ({
     el, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z, s: +el.dataset.s, rot: +el.dataset.rot,
   }));
   const colours = cards.map((c) => hex(c.dataset.colour));

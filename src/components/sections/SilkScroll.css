@@ -7,12 +7,15 @@
 /* Silk backdrop: colour comes from --silk, folds come from layered gradients. */
 .silk__bg {
   --silk: #1f2c8f;
-  position: absolute; inset: 0; will-change: opacity;
+  position: absolute; inset: 0;
+  background-color: var(--silk); /* only the solid colour changes while scrolling */
+}
+.silk__bg::before {
+  content: ''; position: absolute; inset: 0; transform: translateZ(0);
   background:
     radial-gradient(120% 80% at 50% 45%, transparent 35%, rgba(0,0,0,.75) 100%),
     repeating-linear-gradient(105deg, rgba(255,255,255,0) 0 9vw, rgba(255,255,255,.07) 12vw, rgba(0,0,0,.14) 17vw, rgba(255,255,255,0) 21vw),
-    radial-gradient(60% 50% at 30% 30%, rgba(255,255,255,.18), transparent 70%),
-    var(--silk);
+    radial-gradient(60% 50% at 30% 30%, rgba(255,255,255,.18), transparent 70%);
 }
 .silk__sheen {
   position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light;
@@ -69,6 +72,9 @@
 
 /* Phones: card centred near the top, copy below it. */
 @media (max-width: 760px) {
+  .silk__sheen { display: none; }
+  .silk__motif { box-shadow: none; }
+  .silk__motif:nth-child(3n+2), .silk__motif:nth-child(3n) { display: none; }
   .silk__card { height: min(58svh, 112vw); }
   .silk__look, .silk__look.is-left, .silk__look.is-right {
     left: 24px; right: 24px; width: auto; top: auto; bottom: 5svh; margin: 0;

@@ -5,7 +5,6 @@
   border-radius: 4px;
   transform-style: preserve-3d;
   transition: box-shadow .4s ease;
-  will-change: transform;
   box-shadow: 0 24px 50px -20px rgba(0,0,0,.7);
 }
 .post-card:hover { box-shadow: 0 40px 80px -24px rgba(0,0,0,.8), 0 0 40px -10px rgba(243,222,160,.35); }

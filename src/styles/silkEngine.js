@@ -23,10 +23,14 @@ export function initSilkEngine({ backdrop, motifLayer }) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ctrl = new AbortController();
   let raf = 0, last = 0, items = [], sections = [], scrollY = window.scrollY;
-  let colour = null;
-  const motifs = [...motifLayer.children].map((el) => ({
+  let colour = null, docH = 0;
+  const small = matchMedia('(max-width: 760px)');
+  // Phones get fewer motifs: each one is a composited layer.
+  const motifs = [...motifLayer.children].filter((_, i) => !small.matches || i % 3 === 0).map((el) => ({
     el, x: +el.dataset.x, y: +el.dataset.y, z: +el.dataset.z, s: +el.dataset.s, rot: +el.dataset.rot,
   }));
+
+  [...motifLayer.children].forEach((el, i) => { if (small.matches && i % 3) el.style.display = 'none'; });
 
   const collect = () => {
     items = [...document.querySelectorAll('[data-s3d],[data-par]')].map((el) => ({
@@ -35,10 +39,20 @@ export function initSilkEngine({ backdrop, motifLayer }) {
       delay: +(el.dataset.s3dDelay || 0),
       par: +(el.dataset.par || 0),
       p: el._s3d ?? 0,
+      w: -1, // last progress written to the DOM
     }));
     sections = [...document.querySelectorAll('[data-silk]')].map((el) => ({ el, c: hex(el.dataset.silk) }));
-    kick();
+    measure();
   };
+
+  // Page positions are cached, so scrolling never forces a layout read.
+  // offsetTop ignores transforms, so the reveal motion does not skew it.
+  const pageTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
+  function measure() {
+    for (const o of [...items, ...sections]) { o.top = pageTop(o.el); o.h = o.el.offsetHeight; }
+    docH = document.documentElement.scrollHeight;
+    kick();
+  }
 
   function paint(dt) {
     const vh = innerHeight, vw = innerWidth / 100;
@@ -49,7 +63,7 @@ export function initSilkEngine({ backdrop, motifLayer }) {
     // 1. backdrop colour: weighted by how much of each section fills the screen centre
     let acc = [0, 0, 0], wsum = 0;
     for (const s of sections) {
-      const r = s.el.getBoundingClientRect();
+      const r = { top: s.top - scrollY, bottom: s.top + s.h - scrollY };
       const w = Math.max(0, Math.min(r.bottom, vh * 0.8) - Math.max(r.top, vh * 0.2));
       if (w > 0) { acc = acc.map((v, i) => v + s.c[i] * w); wsum += w; }
     }
@@ -72,11 +86,11 @@ export function initSilkEngine({ backdrop, motifLayer }) {
     }
 
     // 3. reveals (everything still on screen finishes once the page bottom is reached)
-    const atEnd = scrollY + vh >= document.documentElement.scrollHeight - 4;
+    const atEnd = scrollY + vh >= docH - 4;
     for (const it of items) {
-      const r = it.el.getBoundingClientRect();
+      const r = { top: it.top - scrollY };
       if (it.par) {
-        const off = (r.top + r.height / 2 - vh / 2) * it.par;
+        const off = (r.top + it.h / 2 - vh / 2) * it.par;
         it.el.style.transform = flat ? '' : `translate3d(0, ${-off}px, 0)`;
         continue;
       }
@@ -85,6 +99,8 @@ export function initSilkEngine({ backdrop, motifLayer }) {
       it.p += (goal - it.p) * k;
       if (Math.abs(goal - it.p) < 0.001) it.p = goal; else moving = true;
       it.el._s3d = it.p;
+      if (it.p === it.w) continue; // settled: no style writes
+      it.w = it.p;
       if (flat) { it.el.style.opacity = it.p > 0.05 ? 1 : 0; it.el.style.transform = ''; continue; }
       const e = 1 - smooth(0, 1, it.p);
       const [x, y, z, rx, ry, rz] = it.preset;
@@ -104,12 +120,16 @@ export function initSilkEngine({ backdrop, motifLayer }) {
   }
   function kick() { if (!raf) raf = requestAnimationFrame(tick); }
 
-  const mo = new MutationObserver(() => collect());
+  let pending = 0;
+  const later = (fn) => () => { cancelAnimationFrame(pending); pending = requestAnimationFrame(fn); };
+  const mo = new MutationObserver(later(collect));
   mo.observe(document.body, { childList: true, subtree: true });
+  const ro = new ResizeObserver(later(measure)); // images loading, filters, fonts
+  ro.observe(document.body);
   addEventListener('scroll', kick, { passive: true, signal: ctrl.signal });
-  addEventListener('resize', kick, { signal: ctrl.signal });
+  addEventListener('resize', later(measure), { signal: ctrl.signal });
   reduced.addEventListener('change', kick, { signal: ctrl.signal });
   collect();
 
-  return () => { ctrl.abort(); mo.disconnect(); cancelAnimationFrame(raf); };
+  return () => { ctrl.abort(); mo.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); cancelAnimationFrame(pending); };
 }
