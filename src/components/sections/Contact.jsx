@@ -1,24 +1,10 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import "./Contact.css";
 
 const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
 const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
 const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
-
-const ease = [0.22, 1, 0.36, 1];
-const vp = { once: true, amount: 0.2 };
-
-const formContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-};
-
-const formItem = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-};
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -51,61 +37,44 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact" id="contact">
+    <section className="contact" id="contact" data-silk="#5a1426">
       <div className="container contact-inner">
+        <div className="contact-text">
+          <span className="section-label" data-s3d="rise">Get in touch</span>
+          <h2 className="section-title" data-s3d="rise" data-s3d-delay="0.08">Let's create together</h2>
+          <p data-s3d="rise" data-s3d-delay="0.16">Interested in a collaboration or brand partnership? I'd love to hear from you.</p>
+          <a className="contact-mail" href="mailto:roshnifuture@gmail.com" data-s3d="rise" data-s3d-delay="0.22">roshnifuture@gmail.com</a>
+          <a href="/media-kit.pdf" className="btn-ghost media-kit-btn" download data-s3d="rise" data-s3d-delay="0.28">Download media kit ↓</a>
+        </div>
 
-        <motion.div
-          className="contact-text"
-          initial={{ opacity: 0, x: -36 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={vp}
-          transition={{ duration: 0.75, ease }}
-        >
-          <span className="section-label">Get in Touch</span>
-          <h2 className="section-title">Let's Create Together</h2>
-          <p>Interested in a collaboration or brand partnership? I'd love to hear from you.</p>
-          <p style={{ marginTop: "1rem" }}>
-            📧 <a href="mailto:roshnifuture@gmail.com">roshnifuture@gmail.com</a>
-          </p>
-          <a href="/media-kit.pdf" className="media-kit-btn" download>Download Media Kit</a>
-        </motion.div>
-
-        <motion.div
-          className="contact-form-wrap"
-          initial={{ opacity: 0, x: 36 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={vp}
-          transition={{ duration: 0.75, ease, delay: 0.1 }}
-        >
-          {sent ? (
-            <motion.div
-              className="contact-success"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease }}
-            >
-              <p>✦ Thanks! I'll get back to you soon.</p>
-            </motion.div>
-          ) : (
-            <motion.form
-              className="contact-form"
-              onSubmit={handleSubmit}
-              variants={formContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={vp}
-            >
-              <motion.input variants={formItem} name="name" placeholder="Your name" value={form.name} onChange={handleChange} required />
-              <motion.input variants={formItem} name="email" type="email" placeholder="Email address" value={form.email} onChange={handleChange} required />
-              <motion.textarea variants={formItem} name="message" placeholder="Tell me about your project..." rows={5} value={form.message} onChange={handleChange} required />
-              {error && <p style={{ color: "red", fontSize: "0.85rem" }}>{error}</p>}
-              <motion.button variants={formItem} type="submit" className="btn-primary" disabled={sending}>
-                {sending ? "Sending..." : "Send Message"}
-              </motion.button>
-            </motion.form>
-          )}
-        </motion.div>
-
+        <div className="contact-form-wrap gold-frame" data-s3d="right">
+          <div className="contact-form-inner">
+            {sent ? (
+              <div className="contact-success" role="status">
+                <p>Thanks! I'll get back to you soon.</p>
+              </div>
+            ) : (
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <label>
+                  <span>Your name</span>
+                  <input name="name" autoComplete="name" value={form.name} onChange={handleChange} required />
+                </label>
+                <label>
+                  <span>Email address</span>
+                  <input name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} required />
+                </label>
+                <label>
+                  <span>Tell me about your project</span>
+                  <textarea name="message" rows={5} value={form.message} onChange={handleChange} required />
+                </label>
+                {error && <p className="contact-error" role="alert">{error}</p>}
+                <button type="submit" className="btn-gold" disabled={sending}>
+                  {sending ? "Sending..." : "Send message"}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 .footer {
   border-top: 1px solid var(--border);
   padding: 4.5rem 0 2.5rem;
-  background: var(--bg);
+  background: linear-gradient(transparent, rgba(0,0,0,.45));
 }
 
 .footer-inner {
@@ -66,7 +66,7 @@
   letter-spacing: 0.1em;
   transition: color var(--transition);
 }
-.footer-socials a:hover { color: var(--accent); }
+.footer-socials a:hover, .footer-nav a:hover { color: var(--gold); }
 
 .footer-bottom {
   display: flex;

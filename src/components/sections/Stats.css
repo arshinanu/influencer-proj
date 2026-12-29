@@ -1,132 +1,29 @@
-.stats-bar {
-  padding: 4.5rem 0;
-  position: relative;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.stats-bar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 50%, rgba(203, 245, 62, 0.03) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.stats-bar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
+.stats-bar { padding: 2rem 0 3rem; }
 
 .stats-numbers {
-  display: flex;
-  align-items: stretch;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
 }
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 0 3.5rem;
-  position: relative;
-}
-
-.stat-item:first-child { padding-left: 0; }
-
-.stat-item:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 8%;
-  height: 84%;
-  width: 1px;
-  background: var(--border);
-}
-
+.stat-item { display: flex; flex-direction: column; gap: .7rem; padding: 2.6rem 1rem; text-align: center; }
+.stat-item + .stat-item { border-left: 1px solid var(--border); }
 .stat-value {
-  font-family: var(--font-display);
-  font-size: clamp(2.8rem, 4vw, 4.2rem);
-  font-weight: 800;
-  color: var(--primary);
-  line-height: 1;
-  letter-spacing: -0.05em;
-  transition: color var(--transition);
-  display: block;
+  font: 800 clamp(2.6rem, 5.4vw, 4.8rem)/.9 var(--font-display); letter-spacing: -0.05em;
+  background: linear-gradient(100deg, #f6e3a8, #c99a3c 45%, #fff1c4 65%, #b88a2e);
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
 }
+.stat-label { font: 500 .74rem/1 var(--font-body); letter-spacing: .26em; text-transform: uppercase; color: var(--muted-light); }
 
-.stat-item--lime:hover .stat-value  { color: var(--accent); }
-.stat-item--teal:hover .stat-value  { color: var(--accent-teal); }
-.stat-item--purple:hover .stat-value { color: var(--accent-purple); }
-
-.stat-label {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 500;
-  display: block;
-}
-
-.stats-community {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding-left: 2.5rem;
-  border-left: 1px solid var(--border);
-}
-
+.stats-community { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: 2.4rem; flex-wrap: wrap; text-align: center; }
 .stats-avatars { display: flex; }
 .stats-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--bg);
-  margin-left: -10px;
-  transition: transform var(--transition);
+  width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: top;
+  border: 2px solid var(--gold); margin-left: -12px; box-shadow: 0 6px 16px rgba(0,0,0,.4);
 }
-.stats-avatars :first-child { margin-left: 0; }
-.stats-avatar:hover { transform: translateY(-3px); position: relative; z-index: 1; }
+.stats-avatar:first-child { margin-left: 0; }
+.stats-community-value { color: var(--muted-light); font-size: .98rem; }
 
-.stats-community-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.stats-community-label {
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--muted);
-}
-
-.stats-community-value {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--primary);
-  letter-spacing: -0.01em;
-}
-.stats-community-value span {
-  font-weight: 300;
-  color: var(--muted);
-  font-size: 0.8rem;
-  margin-left: 3px;
-  font-family: var(--font-body);
-}
-
-@media (max-width: 768px) {
-  .stat-item { padding: 0 2.25rem; }
-  .stat-value { font-size: 2.4rem; }
-  .stats-community { display: none; }
-}
-
-@media (max-width: 480px) {
-  .stat-item { padding: 0 1.5rem; }
-  .stat-value { font-size: 2rem; }
+@media (max-width: 640px) {
+  .stats-numbers { grid-template-columns: 1fr; }
+  .stat-item { padding: 1.8rem 1rem; }
+  .stat-item + .stat-item { border-left: 0; border-top: 1px solid var(--border); }
 }

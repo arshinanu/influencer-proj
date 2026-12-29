@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import "./Navbar.css";
 
-const links = ["About", "Content", "Collabs", "Shop", "Contact"];
+const links = [["Sarees", "sarees"], ["About", "about"], ["Content", "content"], ["Zélia", "shop"], ["Collabs", "collabs"]];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -24,12 +24,12 @@ export default function Navbar() {
       <div className="navbar-inner container">
         <a href="/" className="navbar-logo">Roshni Vineeth</a>
         <ul className={`navbar-links ${open ? "open" : ""}`}>
-          {links.map((l) => (
-            <li key={l}><a href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)}>{l}</a></li>
+          {links.map(([l, id]) => (
+            <li key={id}><a href={`#${id}`} onClick={() => setOpen(false)}>{l}</a></li>
           ))}
-          <li><a href="#contact" className="navbar-cta" onClick={() => setOpen(false)}>Work With Me</a></li>
+          <li><a href="#contact" className="navbar-cta" onClick={() => setOpen(false)}>Work with me</a></li>
         </ul>
-        <button className="navbar-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+        <button className="navbar-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? "✕" : "☰"}
         </button>
       </div>

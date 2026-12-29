@@ -12,7 +12,17 @@ import roshni11 from "../assets/roshni11.jpg";
 import roshni12 from "../assets/roshni12.jpg";
 import roshni13 from "../assets/roshni13.jpg";
 import roshni14 from "../assets/roshni14.jpg";
+import roshni15 from "../assets/roshni15.jpeg";
+import roshni16 from "../assets/roshni16.jpeg";
+import roshni17 from "../assets/roshni17.jpg";
+
+// Newest first: the first three also appear in "Trending now".
+// TODO: swap the profile links for the real post links once they are up.
+const PROFILE = "https://www.instagram.com/roshni878/";
 export const posts = [
+  { id: 17, title: "Sparkle season: sequins for the holidays",        category: "Fashion", date: "New", href: PROFILE, image: roshni17 },
+  { id: 16, title: "Wine halter dress for a Christmas evening",      category: "Fashion", date: "New", href: PROFILE, image: roshni16 },
+  { id: 15, title: "One big bow: black and cream",                   category: "Fashion", date: "New", href: PROFILE, image: roshni15 },
   { id: 1,  title: "Cadbury Blue Mashru Katan Silk Heritage Banaras Saree",      category: "Fashion",    date: "March 12, 2025", href: "https://www.instagram.com/p/DW05TNwFEo2/?img_index=1", image: roshni2 },
   { id: 2,  title: "Some bonds don’t need words… she is my home in human form",          category: "Fashion",     date: "March 5, 2025",  href: "https://www.instagram.com/p/DWvXD48lDQE/?img_index=1",       image: roshni3 },
   { id: 3,  title: "Hair Color done right ",               category: "Beauty",    date: "Feb 28, 2025",   href: "https://www.instagram.com/p/DU8WnaKAa0j/?img_index=3",       image: roshni4 },

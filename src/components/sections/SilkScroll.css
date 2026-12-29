@@ -1,0 +1,85 @@
+.silk { position: relative; padding: 0; background: #050505; color: #fff; }
+.silk__stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: #050505; perspective: 1100px; perspective-origin: 50% 48%;
+}
+
+/* Silk backdrop: colour comes from --silk, folds come from layered gradients. */
+.silk__bg {
+  --silk: #1f2c8f;
+  position: absolute; inset: 0; will-change: opacity;
+  background:
+    radial-gradient(120% 80% at 50% 45%, transparent 35%, rgba(0,0,0,.75) 100%),
+    repeating-linear-gradient(105deg, rgba(255,255,255,0) 0 9vw, rgba(255,255,255,.07) 12vw, rgba(0,0,0,.14) 17vw, rgba(255,255,255,0) 21vw),
+    radial-gradient(60% 50% at 30% 30%, rgba(255,255,255,.18), transparent 70%),
+    var(--silk);
+}
+.silk__sheen {
+  position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+  animation: silk-sheen 9s ease-in-out infinite;
+}
+@keyframes silk-sheen { 0%, 100% { transform: translateX(-30%); } 50% { transform: translateX(30%); } }
+
+.silk__world { position: absolute; inset: 0; z-index: 1; transform-style: preserve-3d; pointer-events: none; }
+
+.silk__card {
+  position: absolute; left: 50%; top: 50%; margin: 0;
+  height: min(66vh, 118vw); aspect-ratio: 3 / 4;
+  padding: clamp(8px, .9vw, 14px); background: linear-gradient(145deg, #e9cf8a, #a57b2c 45%, #f3dea0 70%, #8a6322);
+  border-radius: 4px; transform-style: preserve-3d; will-change: transform, opacity;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.12) inset;
+  backface-visibility: hidden; visibility: hidden;
+}
+.silk__card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+
+.silk__motif {
+  position: absolute; left: 50%; top: 50%; width: 22px; height: 30px; margin: -15px 0 0 -11px;
+  background: radial-gradient(circle at 50% 70%, #f6dc8e, #b88a2e 70%);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  clip-path: path('M11 0 C 16 8, 22 14, 22 20 A 11 10 0 0 1 0 20 C 0 14, 6 8, 11 0 Z');
+  box-shadow: 0 0 12px rgba(246,220,142,.6); will-change: transform, opacity; opacity: 0;
+}
+
+.silk__intro, .silk__look { position: absolute; z-index: 5; transform: translateZ(0); }
+.silk h2, .silk h3 { font-family: var(--font-display, Syne, sans-serif); font-weight: 700; margin: 0; letter-spacing: -0.035em; text-wrap: balance; color: #fff; }
+
+.silk__intro { inset: 0; display: grid; place-content: center; text-align: center; padding: 0 24px; }
+.silk h2 { font-size: clamp(2.8rem, 8vw, 8rem); line-height: .98; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.silk__kicker, .silk__count, .silk__hint {
+  font: 500 .78rem/1 var(--font-body, Inter, sans-serif); letter-spacing: .28em; text-transform: uppercase; color: #f3dea0;
+}
+.silk__kicker { margin-bottom: 1.6em; }
+.silk__hint { margin-top: 3em; opacity: .7; }
+.silk__hint::after { content: ''; display: block; width: 1px; height: 42px; margin: 14px auto 0; background: linear-gradient(#f3dea0, transparent); animation: silk-hint 1.8s ease-in-out infinite; }
+@keyframes silk-hint { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+.silk__look { top: 50%; margin-top: -4em; width: min(30vw, 440px); visibility: hidden; }
+.silk__look.is-right { right: clamp(24px, 7vw, 128px); }
+.silk__look.is-left { left: clamp(24px, 7vw, 128px); }
+.silk__count { display: block; margin-bottom: 1.2em; }
+.silk h3 { font-size: clamp(2.2rem, 4.6vw, 5rem); line-height: 1; text-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.silk__look p { font: 400 clamp(1rem, 1.25vw, 1.25rem)/1.55 var(--font-body, Inter, sans-serif); margin: 1em 0 0; max-width: 26em; color: rgba(255,255,255,.88); }
+.silk__look a { display: inline-block; margin-top: 1.5em; padding: .85em 1.6em; border-radius: 99px; background: var(--accent, #cbf53e); color: #0a0a0a; font: 600 1rem/1.2 var(--font-body, Inter, sans-serif); text-decoration: none; pointer-events: auto; }
+.silk__look a:hover { background: #fff; }
+.silk__look a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.silk__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.12); z-index: 200; }
+.silk__progress span { display: block; height: 100%; background: #f3dea0; transform-origin: left; transform: scaleX(0); }
+
+/* Phones: card centred near the top, copy below it. */
+@media (max-width: 760px) {
+  .silk__card { height: min(58svh, 112vw); }
+  .silk__look, .silk__look.is-left, .silk__look.is-right {
+    left: 24px; right: 24px; width: auto; top: auto; bottom: 5svh; margin: 0;
+    padding: 20px 0 0; background: linear-gradient(transparent, rgba(0,0,0,.35) 40%);
+  }
+  .silk__count { margin-bottom: .8em; }
+  .silk h3 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .silk__look p { margin-top: .5em; line-height: 1.45; }
+  .silk__look a { margin-top: .9em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silk__sheen, .silk__hint::after { animation: none; }
+}

@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import "./Footer.css";
 
 const socials = [
@@ -7,19 +6,11 @@ const socials = [
   { name: "Facebook", href: "https://facebook.com/roshni.joshy" },
 ];
 
-const navLinks = ["About", "Content", "Collabs", "Shop", "Contact"];
-
-const ease = [0.22, 1, 0.36, 1];
+const navLinks = [["Sarees", "sarees"], ["About", "about"], ["Content", "content"], ["Zélia", "shop"], ["Collabs", "collabs"], ["Contact", "contact"]];
 
 export default function Footer() {
   return (
-    <motion.footer
-      className="footer"
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.65, ease }}
-    >
+    <footer className="footer" data-silk="#1a080d">
       <div className="container footer-inner">
         <div className="footer-top">
           <div className="footer-brand">
@@ -27,8 +18,8 @@ export default function Footer() {
             <p className="footer-tagline">Fashion · Lifestyle · Beauty</p>
           </div>
           <nav className="footer-nav">
-            {navLinks.map((l) => (
-              <a key={l} href={`#${l.toLowerCase()}`}>{l}</a>
+            {navLinks.map(([l, id]) => (
+              <a key={id} href={`#${id}`}>{l}</a>
             ))}
           </nav>
           <div className="footer-socials">
@@ -42,6 +33,6 @@ export default function Footer() {
           <p className="footer-sub">Kerala, India</p>
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 }
