@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import "./Navbar.css";
 
-const links = [["Sarees", "sarees"], ["About", "about"], ["Content", "content"], ["Zélia", "shop"], ["Collabs", "collabs"]];
+const links = [["Sarees", "sarees"], ["About", "about"], ["Press", "press"], ["Content", "content"], ["Zélia", "shop"], ["Collabs", "collabs"]];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);

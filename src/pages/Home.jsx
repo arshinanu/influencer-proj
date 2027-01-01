@@ -2,6 +2,7 @@ import Hero from "../components/sections/Hero";
 import SilkScroll from "../components/sections/SilkScroll";
 import About from "../components/sections/About";
 import Stats from "../components/sections/Stats";
+import Press from "../components/sections/Press";
 import ContentGrid from "../components/sections/ContentGrid";
 import ZeliaBrand from "../components/sections/ZeliaBrand";
 import Collaborations from "../components/sections/Collaborations";
@@ -14,6 +15,7 @@ export default function Home() {
       <SilkScroll />
       <About />
       <Stats />
+      <Press />
       <ContentGrid />
       <ZeliaBrand />
       <Collaborations />

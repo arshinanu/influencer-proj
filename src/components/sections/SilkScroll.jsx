@@ -1,4 +1,6 @@
 import React, { useEffect, useRef } from 'react';
+import { MotionConfig } from 'framer-motion';
+import FlipText from '../ui/FlipText';
 import { initSilkScroll } from './scrollEngine';
 import blue from '../../assets/roshni2.jpg';
 import orange from '../../assets/roshni7.jpg';
@@ -49,7 +51,12 @@ export default function SilkScroll() {
 
         <div className="silk__intro" data-silk-intro>
           <span className="silk__kicker">The saree edit</span>
-          <h2>One saree<br />at a time</h2>
+          <MotionConfig reducedMotion="user">
+            <h2 aria-label="One saree at a time">
+              <span className="silk__line" data-silk-line><FlipText text="One saree" /></span>
+              <span className="silk__line" data-silk-line><FlipText text="at a time" delay={0.3} /></span>
+            </h2>
+          </MotionConfig>
           <span className="silk__hint">Scroll</span>
         </div>
 

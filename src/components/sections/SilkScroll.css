@@ -49,6 +49,7 @@
 
 .silk__intro { inset: 0; display: grid; place-content: center; text-align: center; padding: 0 24px; }
 .silk h2 { font-size: clamp(2.8rem, 8vw, 8rem); line-height: .98; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.silk__line { display: block; }
 .silk__kicker, .silk__count, .silk__hint {
   font: 500 .78rem/1 var(--font-body, Inter, sans-serif); letter-spacing: .28em; text-transform: uppercase; color: #f3dea0;
 }

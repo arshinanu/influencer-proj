@@ -15,6 +15,7 @@ export function initSilkScroll(root) {
   const bg = root.querySelector('[data-silk-bg]');
   const bar = root.querySelector('[data-silk-bar]');
   const intro = root.querySelector('[data-silk-intro]');
+  const lines = [...root.querySelectorAll('[data-silk-line]')];
   const cards = [...root.querySelectorAll('[data-silk-card]')];
   const looks = [...root.querySelectorAll('[data-silk-look]')];
   // Phones show a third of the motifs (CSS hides the rest), so skip those here too.
@@ -88,7 +89,13 @@ export function initSilkScroll(root) {
       el.style.transform = flat ? 'none' : `translateY(${y}px)`;
       el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
     };
-    if (intro) { const o = 1 - smooth(-0.85, -0.45, pos); set(intro, o, (1 - o) * -40); }
+    if (intro) { const o = 1 - smooth(-0.85, -0.45, pos); set(intro, o, (1 - o) * -40);
+      // The two heading lines fold open like a hinge as the camera passes through.
+      lines.forEach((el, i) => {
+        const s = i ? 1 : -1;
+        el.style.transform = flat || o === 1 ? '' : `perspective(900px) translate3d(0, ${s * (1 - o) * 60}px, ${(1 - o) * 260}px) rotateX(${s * (1 - o) * 65}deg)`;
+      });
+    }
     looks.forEach((el, i) => {
       const t = pos - i;
       const a = smooth(-0.32, -0.08, t);

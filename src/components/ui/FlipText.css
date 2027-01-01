@@ -1,0 +1,2 @@
+.flip { display: block; white-space: nowrap; perspective: 900px; }
+.flip__letter { display: inline-block; transform-origin: 50% 90%; backface-visibility: hidden; }
